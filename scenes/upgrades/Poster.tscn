@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://daw_poster"]
+
+[node name="Poster" type="Node3D"]
+
+[node name="PosterMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource( 1 )
+material_override = SubResource( 2 )
+
+[sub_resource type="PlaneMesh" id="1"]
+size = Vector2(1.2, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="2"]
+albedo_color = Color(0.1, 0.12, 0.2, 1)

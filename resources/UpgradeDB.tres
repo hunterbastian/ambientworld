@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeDB" format=3 uid="uid://daw_upgradedb"]
+
+[ext_resource type="Script" path="res://scripts/UpgradeDB.gd" id="1"]
+
+[resource]
+script = ExtResource( 1 )
+upgrades = [
+	{"id":"lamp", "display_name":"Warm Lamp", "required_collectible_id":"trinket_lamp", "scene_path":"res://scenes/upgrades/Lamp.tscn"},
+	{"id":"poster", "display_name":"City Poster", "required_collectible_id":"trinket_poster", "scene_path":"res://scenes/upgrades/Poster.tscn"},
+	{"id":"plant", "display_name":"Quiet Plant", "required_collectible_id":"trinket_plant", "scene_path":"res://scenes/upgrades/Plant.tscn"}
+]

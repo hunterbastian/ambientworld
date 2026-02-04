@@ -1,0 +1,17 @@
+# Godot
+.import/
+export.cfg
+export_presets.cfg
+
+# Build/export output
+export/
+
+# System
+.DS_Store
+
+# Codex app
+.codex/
+
+# Node artifacts (not used here)
+node_modules/
+package-lock.json

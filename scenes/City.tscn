@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://daw_city"]
+
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/props/CollectibleTrinket.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/SnowEmitter.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/ScenePortal.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Minimap.tscn" id="5"]
+
+[node name="City" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource( 1 )
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+light_color = Color(0.6, 0.7, 0.9, 1)
+light_energy = 0.5
+rotation = Vector3(-0.7, -0.8, 0)
+
+[node name="Player" parent="." instance=ExtResource( 1 )]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 6)
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource( 2 )
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource( 3 )
+material_override = SubResource( 4 )
+
+[node name="Road" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource( 11 )
+material_override = SubResource( 12 )
+
+[node name="Buildings" type="Node3D" parent="."]
+
+[node name="Block1" type="MeshInstance3D" parent="Buildings"]
+transform = Transform3D(2, 0, 0, 0, 4, 0, 0, 0, 2, -8, 2, -10)
+mesh = SubResource( 5 )
+material_override = SubResource( 6 )
+
+[node name="Block2" type="MeshInstance3D" parent="Buildings"]
+transform = Transform3D(3, 0, 0, 0, 6, 0, 0, 0, 3, 8, 3, -12)
+mesh = SubResource( 5 )
+material_override = SubResource( 7 )
+
+[node name="Block3" type="MeshInstance3D" parent="Buildings"]
+transform = Transform3D(2.5, 0, 0, 0, 5, 0, 0, 0, 2.5, 6, 2.5, 8)
+mesh = SubResource( 5 )
+material_override = SubResource( 6 )
+
+[node name="Block4" type="MeshInstance3D" parent="Buildings"]
+transform = Transform3D(2, 0, 0, 0, 3, 0, 0, 0, 2, -12, 1.5, 6)
+mesh = SubResource( 5 )
+material_override = SubResource( 7 )
+
+[node name="Block5" type="MeshInstance3D" parent="Buildings"]
+transform = Transform3D(1.5, 0, 0, 0, 4, 0, 0, 0, 1.5, -2, 2, -14)
+mesh = SubResource( 5 )
+material_override = SubResource( 6 )
+
+[node name="Block6" type="MeshInstance3D" parent="Buildings"]
+transform = Transform3D(2.2, 0, 0, 0, 5, 0, 0, 0, 2.2, 12, 2.5, 2)
+mesh = SubResource( 5 )
+material_override = SubResource( 7 )
+
+[node name="Block7" type="MeshInstance3D" parent="Buildings"]
+transform = Transform3D(1.8, 0, 0, 0, 3.5, 0, 0, 0, 1.8, -14, 1.7, -2)
+mesh = SubResource( 5 )
+material_override = SubResource( 6 )
+
+[node name="NeonLight" type="OmniLight3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.5, -10)
+light_color = Color(0.3, 0.6, 1, 1)
+light_energy = 2.5
+
+[node name="NeonLight2" type="OmniLight3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.5, -12)
+light_color = Color(0.6, 0.3, 1, 1)
+light_energy = 2.0
+
+[node name="Snow" parent="." instance=ExtResource( 3 )]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+
+[node name="CollectibleLamp" parent="." instance=ExtResource( 2 )]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, -3)
+collectible_id = "trinket_lamp"
+
+[node name="CollectiblePoster" parent="." instance=ExtResource( 2 )]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -1)
+collectible_id = "trinket_poster"
+
+[node name="ToApartment" type="Area3D" parent="."]
+script = ExtResource( 4 )
+target_scene = "res://scenes/Apartment.tscn"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 16)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ToApartment"]
+shape = SubResource( 8 )
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ToApartment"]
+mesh = SubResource( 9 )
+material_override = SubResource( 10 )
+
+[node name="ToMountain" type="Area3D" parent="."]
+script = ExtResource( 4 )
+target_scene = "res://scenes/Mountain.tscn"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ToMountain"]
+shape = SubResource( 8 )
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ToMountain"]
+mesh = SubResource( 9 )
+material_override = SubResource( 13 )
+
+[node name="Minimap" parent="." instance=ExtResource( 5 )]
+target_path = NodePath("../Player")
+
+[sub_resource type="Environment" id="1"]
+background_color = Color(0.01, 0.02, 0.04, 1)
+ambient_light_color = Color(0.2, 0.25, 0.35, 1)
+ambient_light_energy = 0.5
+fog_enabled = true
+fog_light_color = Color(0.08, 0.1, 0.14, 1)
+fog_density = 0.04
+
+[sub_resource type="BoxShape3D" id="2"]
+size = Vector3(60, 1, 60)
+
+[sub_resource type="BoxMesh" id="3"]
+size = Vector3(60, 1, 60)
+
+[sub_resource type="StandardMaterial3D" id="4"]
+albedo_color = Color(0.05, 0.05, 0.07, 1)
+
+[sub_resource type="BoxMesh" id="5"]
+size = Vector3(2, 4, 2)
+
+[sub_resource type="StandardMaterial3D" id="6"]
+albedo_color = Color(0.1, 0.11, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="7"]
+albedo_color = Color(0.12, 0.12, 0.2, 1)
+
+[sub_resource type="BoxShape3D" id="8"]
+size = Vector3(1.4, 2, 1.4)
+
+[sub_resource type="BoxMesh" id="9"]
+size = Vector3(1.4, 2, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="10"]
+albedo_color = Color(0.08, 0.12, 0.16, 0.6)
+transparency = 1
+
+[sub_resource type="BoxMesh" id="11"]
+size = Vector3(26, 0.1, 10)
+
+[sub_resource type="StandardMaterial3D" id="12"]
+albedo_color = Color(0.03, 0.03, 0.04, 1)
+
+[sub_resource type="StandardMaterial3D" id="13"]
+albedo_color = Color(0.08, 0.08, 0.12, 0.6)
+transparency = 1

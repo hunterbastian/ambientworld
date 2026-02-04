@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://daw_apartment"]
+
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/UpgradeTerminal.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/UpgradeDB.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/ScenePortal.gd" id="9"]
+
+[node name="Apartment" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource( 1 )
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+light_color = Color(0.6, 0.7, 0.9, 1)
+light_energy = 0.6
+rotation = Vector3(-0.7, -0.8, 0)
+
+[node name="Player" parent="." instance=ExtResource( 1 )]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 4)
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource( 2 )
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource( 3 )
+material_override = SubResource( 4 )
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="Wall1" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(6, 0, 0, 0, 2, 0, 0, 0, 0.2, 0, 1, -6)
+mesh = SubResource( 5 )
+material_override = SubResource( 6 )
+
+[node name="Wall2" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 6, -6, 1, 0)
+mesh = SubResource( 5 )
+material_override = SubResource( 6 )
+
+[node name="Wall3" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 6, 6, 1, 0)
+mesh = SubResource( 5 )
+material_override = SubResource( 6 )
+
+[node name="UpgradeTerminal" type="Node3D" parent="."]
+script = ExtResource( 2 )
+upgrade_db = ExtResource( 3 )
+upgrade_spawns = NodePath("UpgradeSpawns")
+
+[node name="Prompt" type="Label3D" parent="UpgradeTerminal"]
+text = "Press E to upgrade"
+position = Vector3(0, 1.6, 0)
+outline_size = 2
+
+[node name="TerminalMesh" type="MeshInstance3D" parent="UpgradeTerminal"]
+mesh = SubResource( 7 )
+material_override = SubResource( 8 )
+
+[node name="UpgradeSpawns" type="Node3D" parent="UpgradeTerminal"]
+position = Vector3(0, 0, -1.5)
+
+[node name="ApartmentPortal" type="Area3D" parent="."]
+script = ExtResource( 9 )
+target_scene = "res://scenes/City.tscn"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ApartmentPortal"]
+shape = SubResource( 9 )
+
+[node name="PortalMesh" type="MeshInstance3D" parent="ApartmentPortal"]
+mesh = SubResource( 10 )
+material_override = SubResource( 11 )
+
+[sub_resource type="Environment" id="1"]
+background_color = Color(0.02, 0.03, 0.05, 1)
+ambient_light_color = Color(0.2, 0.25, 0.35, 1)
+ambient_light_energy = 0.5
+fog_enabled = true
+fog_light_color = Color(0.1, 0.12, 0.16, 1)
+fog_density = 0.02
+
+[sub_resource type="BoxShape3D" id="2"]
+size = Vector3(12, 1, 12)
+
+[sub_resource type="BoxMesh" id="3"]
+size = Vector3(12, 1, 12)
+
+[sub_resource type="StandardMaterial3D" id="4"]
+albedo_color = Color(0.08, 0.08, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="5"]
+size = Vector3(12, 2, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="6"]
+albedo_color = Color(0.12, 0.12, 0.16, 1)
+
+[sub_resource type="BoxMesh" id="7"]
+size = Vector3(0.8, 1.2, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="8"]
+albedo_color = Color(0.1, 0.1, 0.12, 1)
+
+[sub_resource type="BoxShape3D" id="9"]
+size = Vector3(1.2, 2, 1.2)
+
+[sub_resource type="BoxMesh" id="10"]
+size = Vector3(1.2, 2, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="11"]
+albedo_color = Color(0.05, 0.08, 0.12, 0.6)
+transparency = 1
